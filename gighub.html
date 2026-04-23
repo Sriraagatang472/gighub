@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GigHub — Where Fans Make It Happen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@700;800;900&family=Nunito:wght@700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   THEME TOKENS
+══════════════════════════════════════════ */
+:root {
+  --acid: #c8f135;
+  --violet: #6c3aff;
+  --coral: #ff5e3a;
+  --sky: #38c5f5;
+  --radius: 16px;
+  --trans: all 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+
+[data-theme="dark"] {
+  --ink:        #0a0a0f;
+  --paper:      #f5f3ee;
+  --bg:         #0a0a0f;
+  --surface:    #161620;
+  --surface2:   #1e1e2a;
+  --border:     #252530;
+  --muted:      #6a6a7a;
+  --text:       #e8e6f0;
+  --text-dim:   #888898;
+  --card-bg:    #161620;
+  --nav-bg:     rgba(10,10,15,0.92);
+}
+
+[data-theme="light"] {
+  --ink:        #0a0a0f;
+  --paper:      #f5f3ee;
+  --bg:         #f5f3ee;
+  --surface:    #ffffff;
+  --surface2:   #f0eee7;
+  --border:     #e2e0d8;
+  --muted:      #8a8a99;
+  --text:       #0a0a0f;
+  --text-dim:   #555566;
+  --card-bg:    #ffffff;
+  --nav-bg:     rgba(245,243,238,0.92);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+.logo {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 1.5rem;
+  color: var(--text); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.logo span { color: var(--violet); }
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acid); display: inline-block; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--violet); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+
+/* Theme Toggle */
+.theme-toggle {
+  width: 44px; height: 24px; border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer; position: relative;
+  transition: var(--trans); flex-shrink: 0;
+}
+.theme-toggle::after {
+  content: '';
+  position: absolute; top: 2px; left: 2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--violet);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="light"] .theme-toggle::after { transform: translateX(20px); background: var(--acid); }
+.theme-icon { font-size: 0.75rem; }
+
+.btn-ghost {
+  padding: 9px 18px; border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: transparent; color: var(--text);
+  font-family: 'DM Sans', sans-serif; font-size: 0.86rem; font-weight: 500; cursor: pointer;
+  transition: var(--trans); text-decoration: none; white-space: nowrap;
+}
+.btn-ghost:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn-primary {
+  padding: 9px 20px; border-radius: 50px;
+  border: none; background: var(--violet);
+  color: #fff; font-family: 'DM Sans', sans-serif;
+  font-size: 0.86rem; font-weight: 600; cursor: pointer;
+  transition: var(--trans); text-decoration: none; white-space: nowrap;
+}
+.btn-primary:hover { background: #5428e0; transform: translateY(-1px); }
+
+/* Profile Menu */
+.profile-menu-wrap { position: relative; }
+.profile-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 50px; padding: 6px 14px 6px 6px;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  font-size: 0.86rem; font-weight: 600; color: var(--text);
+  transition: var(--trans);
+}
+.profile-btn:hover { border-color: var(--violet); }
+.profile-btn img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acid); }
+.profile-dropdown {
+  position: absolute; top: calc(100% + 10px); right: 0;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 8px; min-width: 230px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25); z-index: 1000;
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+.profile-dropdown.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+.pd-header { display: flex; align-items: center; gap: 10px; padding: 10px 8px 12px; }
+.pd-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acid); }
+.pd-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.pd-email { font-size: 0.75rem; color: var(--muted); }
+.pd-role-badge {
+  display: inline-block; font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 20px; margin-top: 3px;
+}
+.pd-role-badge.fan { background: rgba(108,58,255,0.15); color: var(--violet); }
+.pd-role-badge.artist { background: rgba(200,241,53,0.15); color: #8db517; }
+[data-theme="dark"] .pd-role-badge.artist { color: var(--acid); }
+.pd-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.pd-item {
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: none; background: transparent; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 0.86rem;
+  color: var(--text); text-align: left; transition: background 0.15s;
+}
+.pd-item:hover { background: var(--surface2); }
+.pd-logout { color: var(--coral) !important; }
+.pd-logout:hover { background: rgba(255,94,58,0.08) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 80px; overflow: hidden; background: var(--ink);
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 48px 80px 80px; background: var(--ink);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--acid); color: var(--ink);
+  font-weight: 700; font-size: 0.72rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 7px 16px; border-radius: 50px; width: fit-content; margin-bottom: 24px;
+}
+h1 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: clamp(4rem, 9vw, 7.5rem); line-height: 0.92;
+  letter-spacing: -0.01em; text-transform: uppercase;
+  color: #fff; margin-bottom: 24px;
+}
+h1 em { font-style: normal; color: var(--acid); }
+.hero-sub { font-size: 1.05rem; color: #999; line-height: 1.65; max-width: 440px; margin-bottom: 36px; }
+.hero-search {
+  display: flex; background: #fff; border-radius: 50px;
+  overflow: hidden; max-width: 500px; margin-bottom: 44px;
+  box-shadow: 6px 6px 0 var(--acid);
+}
+.hero-search input, .hero-search select {
+  padding: 15px 20px; border: none; outline: none;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  background: transparent; color: #0a0a0f;
+}
+.hero-search input { flex: 1; }
+.hero-search select { border-left: 1.5px solid #e2e0d8; }
+.hero-search button {
+  padding: 13px 26px; background: var(--ink); color: #fff;
+  border: none; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+  transition: background 0.2s;
+}
+.hero-search button:hover { background: var(--violet); }
+.hero-stats { display: flex; gap: 32px; }
+.stat-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2rem; color: #fff; }
+.stat-label { font-size: 0.8rem; color: #777; }
+.hero-right {
+  background: var(--ink); display: grid;
+  grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+}
+.hero-img { overflow: hidden; position: relative; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.hero-img:hover img { transform: scale(1.06); }
+.hero-img:first-child { grid-row: 1/3; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,15,0.7), transparent 50%); }
+.hero-img-label {
+  position: absolute; bottom: 12px; left: 12px;
+  background: rgba(10,10,15,0.75); color: #fff;
+  font-size: 0.7rem; font-weight: 600; padding: 5px 10px;
+  border-radius: 20px; backdrop-filter: blur(8px);
+}
+
+/* ── SECTIONS ── */
+section { padding: 100px 80px; }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.section-tag { font-weight: 700; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+h2 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
+.see-all { font-size: 0.86rem; font-weight: 600; color: var(--violet); text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
+
+/* ── TRENDING ── */
+#trending { background: var(--ink); }
+[data-theme="light"] #trending { background: #1a1a24; }
+#trending .section-tag { color: var(--acid); }
+#trending h2 { color: #fff; }
+#trending .see-all { color: var(--acid); border-color: var(--acid); }
+.trending-scroll { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; }
+.trending-scroll::-webkit-scrollbar { height: 3px; }
+.trending-scroll::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 2px; }
+.trend-card { flex: 0 0 290px; border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform 0.3s; background: #161620; }
+.trend-card:hover { transform: translateY(-6px); }
+.trend-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.trend-card-body { padding: 16px 18px; }
+.trend-badge { display: inline-block; background: var(--acid); color: var(--ink); font-weight: 700; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; margin-bottom: 8px; }
+.trend-badge.comedy { background: var(--coral); color: #fff; }
+.trend-badge.music { background: var(--sky); color: var(--ink); }
+.trend-badge.dance { background: #ff8cf7; color: var(--ink); }
+.trend-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 5px; }
+.trend-meta { font-size: 0.8rem; color: #888; }
+.trend-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #252530; }
+.trend-price { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--acid); }
+.trend-fans { font-size: 0.76rem; color: #888; }
+.trend-fans strong { color: var(--coral); }
+.pledge-bar { width: 100%; height: 7px; background: #252530; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+.pledge-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--violet), var(--sky)); }
+
+/* ── CITY GIGS ── */
+#city-gigs { background: var(--bg); }
+.city-tabs { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+.city-tab { padding: 9px 20px; border-radius: 50px; border: 1.5px solid var(--border); background: transparent; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.86rem; font-weight: 500; transition: var(--trans); color: var(--text); }
+.city-tab.active, .city-tab:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.city-gigs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 22px; }
+.gig-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.3s, transform 0.3s; }
+.gig-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.18); transform: translateY(-4px); }
+.gig-img { position: relative; }
+.gig-img img { width: 100%; height: 175px; object-fit: cover; display: block; }
+.gig-cat-badge { position: absolute; top: 10px; left: 10px; background: rgba(10,10,15,0.8); color: #fff; font-size: 0.68rem; font-weight: 600; padding: 4px 9px; border-radius: 20px; backdrop-filter: blur(6px); }
+.gig-body { padding: 18px; }
+.gig-artist { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.artist-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+.artist-name { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem; color: var(--text); }
+.artist-type { font-size: 0.76rem; color: var(--muted); }
+.gig-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; color: var(--text); }
+.gig-info { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.gig-info-chip { display: flex; align-items: center; gap: 5px; background: var(--surface2); border-radius: 6px; padding: 4px 9px; font-size: 0.76rem; color: var(--text-dim); }
+.pledge-bar-wrap { margin-bottom: 12px; }
+.pledge-label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
+.pledge-label strong { color: var(--text); }
+.pledge-bar-bg { width: 100%; height: 7px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.pledge-fill-bar { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--violet), var(--sky)); }
+.gig-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+.gig-price { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--text); }
+.btn-pledge { padding: 8px 16px; border-radius: 50px; border: none; background: var(--violet); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: var(--trans); }
+.btn-pledge:hover { background: #5428e0; transform: scale(1.04); }
+
+/* ── ARTISTS ── */
+#artists { background: var(--surface2); }
+.artists-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap: 22px; }
+.artist-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 26px 18px; text-align: center; transition: box-shadow 0.3s, transform 0.3s; cursor: pointer; }
+.artist-card:hover { box-shadow: 0 12px 36px rgba(108,58,255,0.15); transform: translateY(-5px); }
+.artist-card-avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; border: 3px solid var(--acid); display: block; }
+.artist-card-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem; margin-bottom: 3px; color: var(--text); }
+.artist-card-type { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+.artist-rating { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 12px; font-size: 0.8rem; color: #ffa500; }
+.artist-cities { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+.city-chip { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 9px; font-size: 0.7rem; color: var(--text-dim); font-weight: 500; }
+.gig-bar-row { width: 100%; background: var(--surface2); border-radius: 8px; overflow: hidden; height: 5px; margin-bottom: 5px; margin-top: 6px; }
+.gig-bar-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--violet), var(--coral)); }
+.gig-bar-label { font-size: 0.68rem; color: var(--muted); text-align: left; }
+.artist-fee { margin-top: 14px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--violet); }
+.artist-fee span { font-size: 0.7rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+/* ── CROWDSOURCE ── */
+#crowdsource { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+[data-theme="light"] #crowdsource { background: #12121c; }
+#crowdsource::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(108,58,255,0.25) 0%, transparent 70%); pointer-events: none; }
+#crowdsource .section-tag { color: var(--acid); }
+#crowdsource h2 { color: #fff; }
+#crowdsource .see-all { color: var(--acid); border-color: var(--acid); }
+.cs-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; margin-bottom: 72px; }
+.cs-text p { color: #aaa; line-height: 1.7; margin-top: 14px; margin-bottom: 28px; }
+.cs-steps { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; }
+.cs-step { display: flex; gap: 14px; align-items: flex-start; }
+.cs-step-num { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.72rem; width: 28px; height: 28px; border-radius: 50%; background: var(--violet); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+.cs-step-text h4 { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem; color: #fff; margin-bottom: 3px; }
+.cs-step-text p { font-size: 0.8rem; color: #888; margin: 0; }
+.cs-visual { background: #161620; border-radius: 20px; padding: 28px; border: 1px solid #252530; }
+.cs-visual-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 6px; }
+.cs-visual-sub { font-size: 0.8rem; color: #888; margin-bottom: 24px; }
+.cs-campaign { background: #0e0e18; border-radius: 12px; padding: 22px; border: 1px solid #252530; margin-bottom: 14px; transition: border-color 0.2s; }
+.cs-campaign:hover { border-color: var(--violet); }
+.cs-campaign-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.cs-artist-info { display: flex; align-items: center; gap: 10px; }
+.cs-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--violet); }
+.cs-name { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem; color: #fff; }
+.cs-city { font-size: 0.76rem; color: #888; }
+.cs-goal-num { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--acid); }
+.cs-goal-label { font-size: 0.68rem; color: #888; }
+.cs-progress-bar { width: 100%; height: 9px; background: #252530; border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.cs-progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--violet), var(--acid)); animation: pulse-glow 2.5s infinite; }
+@keyframes pulse-glow { 0%,100% { box-shadow: 0 0 6px rgba(108,58,255,0.4); } 50% { box-shadow: 0 0 14px rgba(200,241,53,0.4); } }
+.cs-progress-meta { display: flex; justify-content: space-between; font-size: 0.73rem; color: #888; }
+.cs-progress-meta strong { color: var(--acid); }
+.cs-pledge-row { display: flex; gap: 8px; margin-top: 14px; }
+.cs-pledge-input { flex: 1; padding: 9px 13px; border-radius: 9px; border: 1.5px solid #252530; background: #0a0a0f; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; outline: none; transition: border-color 0.2s; }
+.cs-pledge-input:focus { border-color: var(--violet); }
+.cs-pledge-btn { padding: 9px 18px; border-radius: 9px; border: none; background: var(--violet); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: var(--trans); }
+.cs-pledge-btn:hover { background: var(--acid); color: var(--ink); }
+.cs-city-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 40px; }
+.cs-city-card { background: #161620; border-radius: 14px; padding: 18px; border: 1px solid #252530; }
+.cs-city-name { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem; color: #fff; margin-bottom: 3px; }
+.cs-city-count { font-size: 0.76rem; color: #888; margin-bottom: 12px; }
+.cs-city-bar { width: 100%; height: 5px; background: #252530; border-radius: 6px; overflow: hidden; margin-bottom: 5px; }
+.cs-city-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--coral), var(--sky)); }
+.cs-city-demand { font-size: 0.7rem; color: #888; }
+.cs-city-demand strong { color: var(--acid); }
+
+/* ── HOW ── */
+#how { background: var(--bg); }
+.how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; }
+.how-num { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 3.5rem; color: var(--border); line-height: 1; margin-bottom: 14px; letter-spacing: -0.04em; }
+.how-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
+.how-desc { font-size: 0.86rem; color: var(--text-dim); line-height: 1.65; }
+
+/* ── FOOTER ── */
+footer { background: #06060f; color: #777; padding: 60px 80px 36px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+.footer-logo { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.4rem; color: #fff; margin-bottom: 12px; }
+.footer-logo span { color: var(--violet); }
+.footer-desc { font-size: 0.83rem; line-height: 1.7; }
+.footer-col h4 { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem; color: #fff; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+.footer-col a { display: block; text-decoration: none; color: #777; font-size: 0.83rem; margin-bottom: 9px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--acid); }
+.footer-bottom { padding-top: 28px; border-top: 1px solid #1a1a24; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+.footer-bottom a { color: #666; text-decoration: none; }
+
+/* ══════════════════════════════════════════
+   MODALS & OVERLAYS
+══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(6,6,15,0.85); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px;
+  padding: 38px; max-width: 480px; width: 90%;
+  transform: translateY(28px); transition: transform 0.3s;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.35rem; margin-bottom: 6px; color: var(--text); }
+.modal > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 22px; }
+.modal-field { margin-bottom: 14px; }
+.modal-field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+.modal-field input, .modal-field select, .modal-field textarea {
+  width: 100%; padding: 11px 15px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--surface2);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text);
+  outline: none; transition: border-color 0.2s;
+}
+.modal-field textarea { resize: vertical; min-height: 80px; }
+.modal-field input:focus, .modal-field select:focus, .modal-field textarea:focus { border-color: var(--violet); }
+.modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+.modal-close { flex: 1; padding: 12px; border-radius: 50px; border: 1.5px solid var(--border); background: transparent; font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer; color: var(--text); transition: var(--trans); }
+.modal-close:hover { background: var(--surface2); }
+.modal-confirm { flex: 2; padding: 12px; border-radius: 50px; border: none; background: var(--violet); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.modal-confirm:hover { background: #5428e0; }
+
+/* ── LOGIN MODAL ── */
+.login-tabs { display: flex; gap: 4px; background: var(--surface2); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+.login-tab { flex: 1; padding: 8px; border-radius: 9px; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 0.86rem; font-weight: 600; cursor: pointer; color: var(--muted); transition: var(--trans); }
+.login-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+/* Role Selector */
+.role-selector { display: flex; gap: 10px; margin-bottom: 18px; }
+.role-opt {
+  flex: 1; padding: 14px 10px; border-radius: 14px;
+  border: 2px solid var(--border); background: var(--surface2);
+  cursor: pointer; text-align: center; transition: var(--trans);
+}
+.role-opt:hover { border-color: var(--violet); }
+.role-opt.selected { border-color: var(--violet); background: rgba(108,58,255,0.08); }
+.role-opt .role-icon { font-size: 1.6rem; margin-bottom: 6px; }
+.role-opt .role-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.88rem; color: var(--text); }
+.role-opt .role-desc { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+.social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; padding: 11px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--surface2);
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; margin-bottom: 9px; transition: var(--trans); color: var(--text);
+}
+.social-btn:hover { border-color: var(--violet); background: var(--surface); }
+.login-divider { display: flex; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--muted); margin: 14px 0; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ══════════════════════════════════════════
+   SLIDE-IN PANELS
+══════════════════════════════════════════ */
+.panel-overlay {
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(6,6,15,0.65); backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.panel-overlay.open { opacity: 1; pointer-events: all; }
+.side-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 460px;
+  background: var(--surface); transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  display: flex; flex-direction: column; overflow: hidden;
+  border-left: 1px solid var(--border);
+}
+.panel-overlay.open .side-panel { transform: translateX(0); }
+.panel-header { padding: 26px 22px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; }
+.panel-header h3 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.35rem; color: var(--text); margin-bottom: 3px; }
+.panel-header p { font-size: 0.8rem; color: var(--muted); }
+.panel-close { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: var(--trans); color: var(--text); }
+.panel-close:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.panel-filter { display: flex; gap: 6px; padding: 14px 22px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.pf-btn { padding: 6px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: transparent; font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: var(--trans); color: var(--text); }
+.pf-btn.active, .pf-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+.panel-list { flex: 1; overflow-y: auto; padding: 14px 22px; }
+.panel-list::-webkit-scrollbar { width: 3px; }
+.panel-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.panel-item { display: flex; gap: 13px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.panel-item:last-child { border-bottom: none; }
+.pi-img { width: 62px; height: 62px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
+.pi-body { flex: 1; }
+.pi-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; color: var(--text); margin-bottom: 3px; }
+.pi-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; line-height: 1.4; }
+.pi-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.pi-tag { padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; }
+.pi-tag.attended { background: #e8f5e9; color: #2e7d32; }
+.pi-tag.pledged { background: #ede7ff; color: var(--violet); }
+.pi-tag.upcoming { background: #fff3e0; color: #e65100; }
+.pi-tag.cancelled { background: #fce4ec; color: #c62828; }
+.pi-tag.active { background: rgba(200,241,53,0.15); color: #7a9018; }
+[data-theme="dark"] .pi-tag.active { color: var(--acid); }
+.pi-price { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.86rem; color: var(--text); flex-shrink: 0; text-align: right; }
+.panel-empty { text-align: center; padding: 56px 22px; color: var(--muted); }
+.panel-empty .empty-icon { font-size: 2.6rem; margin-bottom: 10px; }
+.panel-empty h4 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--text); margin-bottom: 7px; }
+.panel-empty p { font-size: 0.83rem; line-height: 1.6; }
+.panel-footer { padding: 14px 22px; border-top: 1px solid var(--border); background: var(--surface2); }
+.panel-stats { display: flex; }
+.ps-item { flex: 1; text-align: center; padding: 10px 0; border-right: 1px solid var(--border); }
+.ps-item:last-child { border-right: none; }
+.ps-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--violet); }
+.ps-label { font-size: 0.7rem; color: var(--muted); }
+
+/* ══════════════════════════════════════════
+   ARTIST DASHBOARD PANEL
+══════════════════════════════════════════ */
+.artist-panel .side-panel { width: 560px; }
+.da-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.da-tab { flex: 1; padding: 13px; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.86rem; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: var(--trans); }
+.da-tab.active { color: var(--violet); border-bottom-color: var(--violet); }
+.da-content { display: none; flex: 1; overflow-y: auto; padding: 18px 22px; }
+.da-content.active { display: block; }
+.da-content::-webkit-scrollbar { width: 3px; }
+.da-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Stat Cards */
+.da-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 22px; }
+.da-stat { background: var(--surface2); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--border); }
+.da-stat-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.5rem; color: var(--violet); }
+.da-stat-label { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+/* Gig List (artist view) */
+.artist-gig-item { background: var(--surface2); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); transition: border-color 0.2s; }
+.artist-gig-item:hover { border-color: var(--violet); }
+.agi-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.agi-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.agi-status { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+.agi-status.live { background: rgba(200,241,53,0.15); color: #7a9018; }
+[data-theme="dark"] .agi-status.live { color: var(--acid); }
+.agi-status.draft { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.agi-status.completed { background: #e8f5e9; color: #2e7d32; }
+.agi-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+.agi-bar { width: 100%; height: 5px; background: var(--border); border-radius: 5px; overflow: hidden; margin-bottom: 5px; }
+.agi-fill { height: 100%; background: linear-gradient(90deg, var(--violet), var(--acid)); border-radius: 5px; }
+.agi-pledge-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+.agi-pledge-meta strong { color: var(--violet); }
+.agi-actions { display: flex; gap: 8px; margin-top: 12px; }
+.agi-btn { padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--border); background: transparent; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.76rem; cursor: pointer; color: var(--text); transition: var(--trans); }
+.agi-btn:hover { background: var(--surface); }
+.agi-btn.primary { background: var(--violet); color: #fff; border-color: var(--violet); }
+.agi-btn.primary:hover { background: #5428e0; }
+.agi-btn.danger { color: var(--coral); border-color: var(--coral); }
+.agi-btn.danger:hover { background: rgba(255,94,58,0.08); }
+
+/* Post Gig Form */
+.post-gig-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-field label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%; padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--surface2);
+  font-family: 'DM Sans', sans-serif; font-size: 0.86rem; color: var(--text);
+  outline: none; transition: border-color 0.2s;
+}
+.form-field textarea { resize: vertical; min-height: 70px; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--violet); }
+.form-submit { width: 100%; padding: 13px; border-radius: 50px; border: none; background: var(--violet); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: var(--trans); margin-top: 4px; }
+.form-submit:hover { background: #5428e0; transform: translateY(-1px); }
+
+/* ── TOAST ── */
+.success-toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--surface); color: var(--acid);
+  font-family: 'Nunito', sans-serif; font-weight: 700;
+  padding: 15px 22px; border-radius: 12px;
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 4000; border: 1px solid var(--acid);
+  font-size: 0.88rem; max-width: 340px;
+}
+.success-toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── PLEDGE MODAL ── */
+#pledge-modal .modal { max-width: 440px; }
+
+@media (max-width: 1024px) {
+  nav { padding: 14px 22px; }
+  .nav-links { display: none; }
+  section { padding: 64px 24px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 56px 24px; }
+  .hero-right { display: none; }
+  .cs-hero { grid-template-columns: 1fr; gap: 36px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .cs-city-grid { grid-template-columns: 1fr 1fr; }
+  .side-panel { width: 100% !important; }
+  .artist-panel .side-panel { width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Gig<span>Hub</span><span class="logo-dot"></span></a>
+  <div class="nav-links">
+    <a href="#trending">Trending</a>
+    <a href="#city-gigs">City Gigs</a>
+    <a href="#artists">Artists</a>
+    <a href="#crowdsource">Fan Pledge</a>
+    <a href="#how">How It Works</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode" aria-label="Toggle theme">
+      <span class="theme-icon"></span>
+    </button>
+    <!-- Logged out -->
+    <div id="nav-logged-out" style="display:flex;gap:10px;align-items:center;">
+      <button class="btn-ghost" onclick="openLoginModal()">Log in</button>
+      <button class="btn-primary" onclick="openLoginModal('signup')">Sign up</button>
+    </div>
+    <!-- Logged in -->
+    <div id="nav-logged-in" style="display:none;align-items:center;gap:12px;">
+      <button class="btn-ghost" id="my-gigs-btn" onclick="openMyPanel()" style="display:flex;align-items:center;gap:6px;">
+        🎟️ <span id="my-panel-label">My Gigs</span>
+      </button>
+      <div class="profile-menu-wrap">
+        <button class="profile-btn" onclick="toggleProfileMenu()">
+          <img id="nav-avatar" src="https://i.pravatar.cc/80?img=33" alt="avatar">
+          <span id="nav-username">Fan</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown">
+          <div class="pd-header">
+            <img id="pd-avatar" src="https://i.pravatar.cc/80?img=33" alt="">
+            <div>
+              <div class="pd-name" id="pd-name">—</div>
+              <div class="pd-email" id="pd-email">—</div>
+              <div class="pd-role-badge" id="pd-role-badge">fan</div>
+            </div>
+          </div>
+          <div class="pd-divider"></div>
+          <button class="pd-item" id="pd-main-action" onclick="openMyPanel();toggleProfileMenu()">🎟️ Gig History</button>
+          <button class="pd-item" id="pd-pledges-btn" onclick="openPledgesPanel();toggleProfileMenu()">⚡ My Pledges</button>
+          <button class="pd-item">⚙️ Settings</button>
+          <div class="pd-divider"></div>
+          <button class="pd-item pd-logout" onclick="logout()">← Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">🎵 Fan-powered gig booking</div>
+    <h1>Where <em>fans</em> make the show happen</h1>
+    <p class="hero-sub">Discover live acts, book talent for your event, or pledge to bring your favourite artist to your city. Real-time crowdfunding meets world-class entertainment.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Artist, genre, or event type…" id="hero-search-input">
+      <select id="hero-city-select">
+        <option value="">All Cities</option>
+        <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+        <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Pune</option>
+      </select>
+      <button onclick="handleSearch()">Search</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" data-target="12400">0</div><div class="stat-label">Artists listed</div></div>
+      <div><div class="stat-num" data-target="3280">0</div><div class="stat-label">Gigs pledged</div></div>
+      <div><div class="stat-num" data-target="48">0</div><div class="stat-label">Cities covered</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&q=80" alt="Concert"><div class="hero-overlay"></div><div class="hero-img-label">🎸 Live Rock — Mumbai</div></div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=600&q=80" alt="Comedy"><div class="hero-overlay"></div><div class="hero-img-label">🎤 Stand-up Night</div></div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=600&q=80" alt="DJ"><div class="hero-overlay"></div><div class="hero-img-label">🎧 DJ Set — Bengaluru</div></div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Violin"><div class="hero-overlay"></div><div class="hero-img-label">🎻 Classical Evening</div></div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80" alt="Dance"><div class="hero-overlay"></div><div class="hero-img-label">💃 Bollywood Dance</div></div>
+  </div>
+</section>
+
+<!-- TRENDING -->
+<section id="trending">
+  <div class="section-header">
+    <div><div class="section-tag">🔥 What's hot right now</div><h2>Trending Gigs</h2></div>
+    <a href="#" class="see-all">View all →</a>
+  </div>
+  <div class="trending-scroll" id="trending-scroll"></div>
+</section>
+
+<!-- CITY GIGS -->
+<section id="city-gigs">
+  <div class="section-header">
+    <div><div class="section-tag">📍 Near you</div><h2>Gigs by City</h2></div>
+    <a href="#" class="see-all">Browse all →</a>
+  </div>
+  <div class="city-tabs" id="city-tabs">
+    <button class="city-tab active" data-city="all">All Cities</button>
+    <button class="city-tab" data-city="Mumbai">Mumbai</button>
+    <button class="city-tab" data-city="Delhi">Delhi</button>
+    <button class="city-tab" data-city="Bengaluru">Bengaluru</button>
+    <button class="city-tab" data-city="Hyderabad">Hyderabad</button>
+    <button class="city-tab" data-city="Chennai">Chennai</button>
+    <button class="city-tab" data-city="Kolkata">Kolkata</button>
+    <button class="city-tab" data-city="Pune">Pune</button>
+  </div>
+  <div class="city-gigs-grid" id="city-gigs-grid"></div>
+</section>
+
+<!-- ARTISTS -->
+<section id="artists">
+  <div class="section-header">
+    <div><div class="section-tag">🎤 Discover talent</div><h2>Featured Artists</h2></div>
+    <a href="#" class="see-all">All artists →</a>
+  </div>
+  <div class="artists-grid" id="artists-grid"></div>
+</section>
+
+<!-- CROWDSOURCE -->
+<section id="crowdsource">
+  <div class="section-header">
+    <div><div class="section-tag">⚡ ET1 — Fan Pledge System</div><h2>Make the Gig Happen</h2></div>
+    <a href="#" class="see-all">All campaigns →</a>
+  </div>
+  <div class="cs-hero">
+    <div class="cs-text">
+      <p>Can't get your favourite artist to play in your city? Pledge a ticket purchase. Once enough fans from your region commit, the gig is confirmed — automatically.</p>
+      <div class="cs-steps">
+        <div class="cs-step"><div class="cs-step-num">1</div><div class="cs-step-text"><h4>Find an artist campaign</h4><p>Browse campaigns by artist, genre, or city and see live pledge counts.</p></div></div>
+        <div class="cs-step"><div class="cs-step-num">2</div><div class="cs-step-text"><h4>Pledge your ticket</h4><p>Commit a pledge amount. No charge until the goal is reached.</p></div></div>
+        <div class="cs-step"><div class="cs-step-num">3</div><div class="cs-step-text"><h4>Gig confirmed — enjoy!</h4><p>Once funded, GigHub coordinates the booking. You get a confirmed ticket.</p></div></div>
+      </div>
+    </div>
+    <div class="cs-visual">
+      <div class="cs-visual-title">🔴 Live Campaigns</div>
+      <div class="cs-visual-sub">Updated in real-time · Pledge to confirm</div>
+      <div id="cs-campaigns"></div>
+    </div>
+  </div>
+  <div>
+    <div class="section-tag" style="margin-bottom:14px;">🗺️ Fan demand density by city</div>
+    <h3 style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin-bottom:28px;">Where fans are pledging most</h3>
+    <div class="cs-city-grid" id="cs-city-grid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header"><div><div class="section-tag">📖 Simple process</div><h2>How GigHub Works</h2></div></div>
+  <div class="how-grid">
+    <div><div class="how-num">01</div><div class="how-title">Browse or Search</div><p class="how-desc">Search by artist name, genre, event type or city to discover available talent and upcoming gigs.</p></div>
+    <div><div class="how-num">02</div><div class="how-title">Book or Pledge</div><p class="how-desc">Book directly for your private event, or join a fan pledge campaign to bring an artist to your city.</p></div>
+    <div><div class="how-num">03</div><div class="how-title">Experience Live</div><p class="how-desc">GigHub handles payment protection, contracts, and logistics. Just show up and enjoy the show.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Gig<span>Hub</span></div>
+      <p class="footer-desc">The fan-powered platform connecting independent artists with audiences across India.</p>
+    </div>
+    <div class="footer-col"><h4>For Fans</h4><a href="#">Browse Gigs</a><a href="#">Fan Pledge</a><a href="#">City Events</a><a href="#">Gift Cards</a></div>
+    <div class="footer-col"><h4>For Artists</h4><a href="#">List Your Act</a><a href="#">Artist Dashboard</a><a href="#">Pricing</a><a href="#">Resources</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GigHub Technologies Pvt Ltd</span>
+    <div style="display:flex;gap:20px;"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund Policy</a></div>
+  </div>
+</footer>
+
+<!-- ══════════ LOGIN MODAL ══════════ -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div style="text-align:center;margin-bottom:18px;">
+      <div style="font-size:1.8rem;margin-bottom:5px;">🎵</div>
+      <h3 id="login-modal-title">Welcome to GigHub</h3>
+      <p id="login-modal-sub" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">Log in or create an account to get started</p>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" id="tab-login" onclick="switchLoginTab('login',this)">Log in</button>
+      <button class="login-tab" id="tab-signup" onclick="switchLoginTab('signup',this)">Sign up</button>
+    </div>
+
+    <!-- Role selector (signup only) -->
+    <div id="role-selector-wrap" style="display:none;">
+      <div style="font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:10px;">I am joining as a…</div>
+      <div class="role-selector">
+        <div class="role-opt selected" id="role-fan" onclick="selectRole('fan')">
+          <div class="role-icon">🎟️</div>
+          <div class="role-label">Fan</div>
+          <div class="role-desc">Discover & pledge gigs</div>
+        </div>
+        <div class="role-opt" id="role-artist" onclick="selectRole('artist')">
+          <div class="role-icon">🎤</div>
+          <div class="role-label">Artist</div>
+          <div class="role-desc">Post & manage gigs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Buttons -->
+    <button class="social-btn" onclick="socialLogin('Google')">
+      <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <button class="social-btn" onclick="socialLogin('Apple')">
+      <svg width="17" height="17" viewBox="0 0 814 1000" fill="currentColor"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 405.8 8.6 281.3 8.6 162.2c0-107.1 35.4-163.5 96.3-219.5C162 -108.7 225.8-130 290.7-130c71.9 0 134.7 45.3 178.8 45.3 43.2 0 112.8-48.2 198.1-48.2 37.6 0 137.1 3.2 207.6 98.3z"/></svg>
+      Continue with Apple
+    </button>
+
+    <div class="login-divider">or continue with email</div>
+
+    <div id="signup-name-field" style="display:none;" class="modal-field">
+      <label>Full Name</label>
+      <input type="text" id="signup-name" placeholder="Your name">
+    </div>
+    <!-- Artist extra fields -->
+    <div id="artist-genre-field" style="display:none;" class="modal-field">
+      <label>Your Genre / Act Type</label>
+      <select id="artist-genre">
+        <option>Rock Band</option><option>Classical</option><option>Electronic / DJ</option>
+        <option>Stand-up Comedy</option><option>Bollywood / Dance</option>
+        <option>Jazz</option><option>Sufi / Folk</option><option>Hip-Hop</option><option>Other</option>
+      </select>
+    </div>
+    <div id="artist-city-field" style="display:none;" class="modal-field">
+      <label>Primary City</label>
+      <select id="artist-city">
+        <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+        <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Pune</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="you@example.com">
+    </div>
+    <div class="modal-field">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••">
+    </div>
+    <div id="forgot-wrap" style="text-align:right;margin-top:-6px;margin-bottom:14px;">
+      <a href="#" style="font-size:0.78rem;color:var(--violet);">Forgot password?</a>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-close" onclick="closeLoginModal()">Cancel</button>
+      <button class="modal-confirm" id="login-submit-btn" onclick="submitLogin()">Log in →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PLEDGE MODAL ══════════ -->
+<div class="modal-overlay" id="pledge-modal">
+  <div class="modal">
+    <h3>🎟️ Pledge Your Ticket</h3>
+    <p id="modal-artist-name">Pledge to bring this artist to your city. No charge until the goal is met.</p>
+    <div class="modal-field"><label>Your City</label>
+      <select id="pledge-city">
+        <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+        <option selected>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Pune</option>
+      </select>
+    </div>
+    <div class="modal-field"><label>Pledge Amount (₹)</label><input type="number" id="pledge-amount" value="999" min="100" step="100"></div>
+    <div class="modal-field"><label>Number of Tickets</label><input type="number" id="pledge-tickets" value="1" min="1" max="10"></div>
+    <div class="modal-actions">
+      <button class="modal-close" onclick="closeModal()">Cancel</button>
+      <button class="modal-confirm" onclick="confirmPledge()">Confirm Pledge →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FAN HISTORY PANEL ══════════ -->
+<div class="panel-overlay" id="fan-history-overlay" onclick="handlePanelOverlayClick(event,'fan-history-overlay')">
+  <div class="side-panel">
+    <div class="panel-header">
+      <div><h3>🎟️ My Gig History</h3><p id="fan-history-subtitle">Your attended shows, pledges &amp; upcoming gigs</p></div>
+      <button class="panel-close" onclick="closeFanHistory()">✕</button>
+    </div>
+    <div class="panel-filter">
+      <button class="pf-btn active" onclick="filterFanHistory('all',this)">All</button>
+      <button class="pf-btn" onclick="filterFanHistory('attended',this)">Attended</button>
+      <button class="pf-btn" onclick="filterFanHistory('upcoming',this)">Upcoming</button>
+      <button class="pf-btn" onclick="filterFanHistory('pledged',this)">Pledged</button>
+    </div>
+    <div class="panel-list" id="fan-history-list"></div>
+    <div class="panel-footer"><div class="panel-stats" id="fan-history-stats"></div></div>
+  </div>
+</div>
+
+<!-- ══════════ ARTIST DASHBOARD PANEL ══════════ -->
+<div class="panel-overlay artist-panel" id="artist-panel-overlay" onclick="handlePanelOverlayClick(event,'artist-panel-overlay')">
+  <div class="side-panel">
+    <div class="panel-header">
+      <div><h3>🎤 Artist Dashboard</h3><p id="artist-panel-subtitle">Manage your gigs and track pledges</p></div>
+      <button class="panel-close" onclick="closeArtistPanel()">✕</button>
+    </div>
+    <div class="da-tabs">
+      <button class="da-tab active" onclick="switchDaTab('overview',this)">Overview</button>
+      <button class="da-tab" onclick="switchDaTab('mygigs',this)">My Gigs</button>
+      <button class="da-tab" onclick="switchDaTab('pledges',this)">Pledges</button>
+      <button class="da-tab" onclick="switchDaTab('postgig',this)">+ Post Gig</button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <div class="da-content active" id="da-overview">
+      <div style="margin-bottom:18px;">
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">Good to have you back 👋</div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);" id="da-welcome">—</div>
+      </div>
+      <div class="da-stats" id="da-stats"></div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.9rem;color:var(--text);margin-bottom:12px;">Recent Activity</div>
+      <div id="da-recent-activity"></div>
+    </div>
+
+    <!-- MY GIGS TAB -->
+    <div class="da-content" id="da-mygigs">
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:var(--text);margin-bottom:16px;">Your Listed Gigs</div>
+      <div id="da-gigs-list"></div>
+    </div>
+
+    <!-- PLEDGES TAB -->
+    <div class="da-content" id="da-pledges">
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:var(--text);margin-bottom:16px;">Pledge Campaigns</div>
+      <div id="da-pledges-list"></div>
+    </div>
+
+    <!-- POST GIG TAB -->
+    <div class="da-content" id="da-postgig">
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:var(--text);margin-bottom:18px;">Post a New Gig</div>
+      <div class="post-gig-form" id="post-gig-form">
+        <div class="form-field">
+          <label>Gig Title *</label>
+          <input type="text" id="pg-title" placeholder="e.g. Rock the Stage — Live Performance">
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>City *</label>
+            <select id="pg-city">
+              <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+              <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Pune</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Genre</label>
+            <select id="pg-genre">
+              <option>Rock</option><option>Classical</option><option>Electronic</option>
+              <option>Comedy</option><option>Bollywood</option><option>Jazz</option>
+              <option>Sufi</option><option>Hip-Hop</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label>Venue *</label><input type="text" id="pg-venue" placeholder="e.g. Blue Frog, Mumbai"></div>
+        <div class="form-row">
+          <div class="form-field"><label>Date *</label><input type="date" id="pg-date"></div>
+          <div class="form-field"><label>Time</label><input type="time" id="pg-time" value="20:00"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Ticket Price (₹)</label><input type="number" id="pg-price" value="999" min="0"></div>
+          <div class="form-field"><label>Pledge Goal (tickets)</label><input type="number" id="pg-goal" value="100" min="10"></div>
+        </div>
+        <div class="form-field"><label>Description</label><textarea id="pg-desc" placeholder="Tell fans what to expect…"></textarea></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:2px;">
+          <input type="checkbox" id="pg-pledge-mode" style="width:auto;margin:0;" checked>
+          <label for="pg-pledge-mode" style="font-size:0.82rem;color:var(--text);margin:0;cursor:pointer;">Enable Fan Pledge mode (gig goes live when goal is met)</label>
+        </div>
+        <button class="form-submit" onclick="submitGig()">🚀 Post Gig to GigHub</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="success-toast" id="toast">✅ Pledge confirmed!</div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════════
+const trendingGigs = [
+  { id:1, title:"Zakir Khan Stand-up Night", type:"comedy", city:"Mumbai", date:"Apr 12", img:"https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=600&q=80", fans:1240, price:"₹799", pledged:78 },
+  { id:2, title:"Musical Night: Arijit Live", type:"music", city:"Delhi", date:"Apr 19", img:"https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600&q=80", fans:3200, price:"₹1,499", pledged:92 },
+  { id:3, title:"Bollywood Dance Spectacular", type:"dance", city:"Bengaluru", date:"May 3", img:"https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80", fans:890, price:"₹599", pledged:55 },
+  { id:4, title:"Jazz & Blues Evening", type:"music", city:"Pune", date:"Apr 26", img:"https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=80", fans:340, price:"₹499", pledged:40 },
+  { id:5, title:"Kunal Kamra: Raw & Unfiltered", type:"comedy", city:"Hyderabad", date:"May 10", img:"https://images.unsplash.com/photo-1529119368496-2dfda6ec2804?w=600&q=80", fans:2100, price:"₹999", pledged:65 },
+  { id:6, title:"Electronic Music Festival", type:"music", city:"Chennai", date:"May 17", img:"https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=600&q=80", fans:1600, price:"₹1,199", pledged:83 },
+];
+
+let cityGigs = [
+  { id:1, title:"Rock the Stage", artist:"The Reverb", type:"Band", city:"Mumbai", genre:"Rock", date:"Apr 14, 7PM", venue:"Blue Frog", price:"₹899", pledgeGoal:100, pledged:73, img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=1" },
+  { id:2, title:"Classical Strings Night", artist:"Raga Ensemble", type:"Classical", city:"Delhi", genre:"Classical", date:"Apr 20, 6PM", venue:"IHC Auditorium", price:"₹599", pledgeGoal:80, pledged:60, img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=2" },
+  { id:3, title:"Open Mic Comedy", artist:"Stand-up Collective", type:"Comedy", city:"Bengaluru", genre:"Comedy", date:"Apr 18, 8PM", venue:"The Comedy Store", price:"₹399", pledgeGoal:60, pledged:52, img:"https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=3" },
+  { id:4, title:"Electronic Beats", artist:"DJ Kshatriya", type:"DJ", city:"Hyderabad", genre:"Electronic", date:"May 2, 9PM", venue:"Social Hyderabad", price:"₹799", pledgeGoal:120, pledged:45, img:"https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=4" },
+  { id:5, title:"Sufi Night", artist:"Nooran Sisters", type:"Vocalist", city:"Chennai", genre:"Sufi", date:"May 5, 7PM", venue:"Music Academy", price:"₹699", pledgeGoal:90, pledged:88, img:"https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=5" },
+  { id:6, title:"Jazz Brunch", artist:"Priya Quartet", type:"Jazz Band", city:"Mumbai", genre:"Jazz", date:"Apr 27, 11AM", venue:"The Bombay Canteen", price:"₹499", pledgeGoal:50, pledged:38, img:"https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=6" },
+  { id:7, title:"Hip-Hop Cypher Night", artist:"Bombay Bassheads", type:"Hip-Hop", city:"Kolkata", genre:"Hip-Hop", date:"May 8, 8PM", venue:"Park Street Venue", price:"₹349", pledgeGoal:70, pledged:29, img:"https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=7" },
+  { id:8, title:"Wedding Singer Showcase", artist:"Rahul Vaidya", type:"Singer", city:"Pune", genre:"Bollywood", date:"May 12, 6PM", venue:"Westin Pune", price:"₹1,299", pledgeGoal:40, pledged:40, img:"https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=600&q=80", avatar:"https://i.pravatar.cc/80?img=8" },
+];
+
+const artists = [
+  { id:1, name:"Priya Kapoor", type:"Jazz Vocalist", rating:4.9, reviews:127, cities:["Mumbai","Delhi"], fee:"₹25,000", gigsDone:89, avatar:"https://i.pravatar.cc/150?img=1" },
+  { id:2, name:"DJ Kshatriya", type:"Electronic / DJ", rating:4.8, reviews:203, cities:["Bengaluru","Hyderabad"], fee:"₹40,000", gigsDone:154, avatar:"https://i.pravatar.cc/150?img=2" },
+  { id:3, name:"Vikram Nair", type:"Stand-up Comedian", rating:4.7, reviews:88, cities:["Mumbai","Pune"], fee:"₹15,000", gigsDone:62, avatar:"https://i.pravatar.cc/150?img=3" },
+  { id:4, name:"Raga Ensemble", type:"Classical Band", rating:5.0, reviews:44, cities:["Delhi","Kolkata"], fee:"₹60,000", gigsDone:31, avatar:"https://i.pravatar.cc/150?img=4" },
+  { id:5, name:"Asha Bhatt", type:"Sufi Singer", rating:4.9, reviews:156, cities:["Chennai","Hyderabad"], fee:"₹35,000", gigsDone:112, avatar:"https://i.pravatar.cc/150?img=5" },
+  { id:6, name:"The Reverb", type:"Rock Band", rating:4.6, reviews:97, cities:["Mumbai","Pune"], fee:"₹55,000", gigsDone:78, avatar:"https://i.pravatar.cc/150?img=6" },
+  { id:7, name:"Nisha Mehta", type:"Bollywood Dancer", rating:4.8, reviews:312, cities:["Delhi","Jaipur"], fee:"₹20,000", gigsDone:201, avatar:"https://i.pravatar.cc/150?img=7" },
+  { id:8, name:"Sound Nomad", type:"Experimental / Electronic", rating:4.5, reviews:52, cities:["Bengaluru","Goa"], fee:"₹30,000", gigsDone:43, avatar:"https://i.pravatar.cc/150?img=8" },
+];
+
+const campaigns = [
+  { id:1, name:"Nucleya", city:"Hyderabad", type:"Electronic", goal:500, pledged:387, amount:"₹4,12,000", avatar:"https://i.pravatar.cc/80?img=11" },
+  { id:2, name:"Biswa Kalyan Rath", city:"Pune", type:"Stand-up Comedy", goal:300, pledged:241, amount:"₹2,40,000", avatar:"https://i.pravatar.cc/80?img=12" },
+  { id:3, name:"Ankur & The Ghalat Family", city:"Chennai", type:"Indie Rock", goal:400, pledged:98, amount:"₹95,000", avatar:"https://i.pravatar.cc/80?img=13" },
+];
+
+const cityDemand = [
+  { city:"Mumbai", fans:3240, pct:88, genre:"Electronic, Rock" },
+  { city:"Delhi", fans:2890, pct:78, genre:"Sufi, Classical" },
+  { city:"Bengaluru", fans:2650, pct:72, genre:"Electronic, Indie" },
+  { city:"Hyderabad", fans:1980, pct:54, genre:"Rock, Comedy" },
+  { city:"Chennai", fans:1640, pct:44, genre:"Classical, Jazz" },
+  { city:"Kolkata", fans:1120, pct:30, genre:"Folk, Hip-Hop" },
+];
+
+// Fan history data
+const sampleFanHistory = [
+  { id:1, title:"Zakir Khan Live", artist:"Zakir Khan", city:"Hyderabad", date:"Mar 15, 2026", venue:"Shilpakala Vedika", img:"https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=200&q=80", status:"attended", price:"₹799", tickets:2, genre:"Comedy" },
+  { id:2, title:"Arijit Singh Musical Night", artist:"Arijit Singh", city:"Mumbai", date:"Feb 8, 2026", venue:"MMRDA Grounds", img:"https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=200&q=80", status:"attended", price:"₹1,499", tickets:1, genre:"Music" },
+  { id:3, title:"Electronic Beats ft. DJ Kshatriya", artist:"DJ Kshatriya", city:"Bengaluru", date:"May 2, 2026", venue:"Social Bengaluru", img:"https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=200&q=80", status:"upcoming", price:"₹799", tickets:2, genre:"Electronic" },
+  { id:4, title:"Nucleya Live Hyderabad", artist:"Nucleya", city:"Hyderabad", date:"Apr 18, 2026", venue:"HICC", img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200&q=80", status:"pledged", price:"₹999", tickets:1, genre:"Electronic" },
+  { id:5, title:"Jazz Brunch with Priya Kapoor", artist:"Priya Kapoor", city:"Mumbai", date:"Jan 27, 2026", venue:"The Bombay Canteen", img:"https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=200&q=80", status:"attended", price:"₹499", tickets:2, genre:"Jazz" },
+  { id:6, title:"Biswa Kalyan Rath: Work in Progress", artist:"Biswa Kalyan Rath", city:"Pune", date:"Apr 20, 2026", venue:"Bal Gandharva", img:"https://images.unsplash.com/photo-1529119368496-2dfda6ec2804?w=200&q=80", status:"pledged", price:"₹999", tickets:1, genre:"Comedy" },
+];
+
+// Artist gigs data (for demo artist account)
+let artistPostedGigs = [
+  { id:101, title:"Rock the Stage", city:"Mumbai", venue:"Blue Frog", date:"Apr 14, 2026", genre:"Rock", price:"₹899", pledgeGoal:100, pledged:73, status:"live", img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200&q=80" },
+  { id:102, title:"Unplugged Evening", city:"Pune", venue:"Pagdandi Books", date:"Mar 2, 2026", genre:"Rock", price:"₹599", pledgeGoal:60, pledged:60, status:"completed", img:"https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=200&q=80" },
+  { id:103, title:"Summer Jam Session", city:"Bengaluru", venue:"Hard Rock Cafe", date:"Jun 1, 2026", genre:"Rock", price:"₹1,099", pledgeGoal:150, pledged:12, status:"draft", img:"https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=200&q=80" },
+];
+
+// Artist pledge campaigns data
+const artistCampaigns = [
+  { id:201, city:"Delhi", fans:142, goal:300, pledged:142, amount:"₹1,26,000", status:"active" },
+  { id:202, city:"Chennai", fans:67, goal:250, pledged:67, amount:"₹58,000", status:"active" },
+  { id:203, city:"Kolkata", fans:210, goal:200, pledged:200, amount:"₹1,98,000", status:"funded" },
+];
+
+// ══════════════════════════════════════════════════
+//  THEME
+// ══════════════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+// ══════════════════════════════════════════════════
+//  RENDER FUNCTIONS
+// ══════════════════════════════════════════════════
+function renderTrending() {
+  document.getElementById('trending-scroll').innerHTML = trendingGigs.map(g => `
+    <div class="trend-card">
+      <img src="${g.img}" alt="${g.title}" loading="lazy">
+      <div class="trend-card-body">
+        <div class="trend-badge ${g.type}">${g.type==='comedy'?'😂 Comedy':g.type==='music'?'🎵 Music':'💃 Dance'}</div>
+        <div class="trend-title">${g.title}</div>
+        <div class="trend-meta">📍 ${g.city} &nbsp;·&nbsp; 📅 ${g.date}</div>
+        <div class="trend-footer">
+          <div class="trend-price">${g.price}</div>
+          <div class="trend-fans"><strong>${g.fans.toLocaleString()}</strong> fans pledged</div>
+        </div>
+        <div class="pledge-bar"><div class="pledge-fill" style="width:${g.pledged}%"></div></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderCityGigs(city) {
+  const filtered = city === 'all' ? cityGigs : cityGigs.filter(g => g.city === city);
+  document.getElementById('city-gigs-grid').innerHTML = filtered.map(g => {
+    const pct = Math.round((g.pledged / g.pledgeGoal) * 100);
+    return `
+    <div class="gig-card">
+      <div class="gig-img">
+        <img src="${g.img}" alt="${g.title}" loading="lazy">
+        <div class="gig-cat-badge">${g.genre}</div>
+      </div>
+      <div class="gig-body">
+        <div class="gig-artist">
+          <img src="${g.avatar}" class="artist-avatar" alt="${g.artist}">
+          <div><div class="artist-name">${g.artist}</div><div class="artist-type">${g.type}</div></div>
+        </div>
+        <div class="gig-title">${g.title}</div>
+        <div class="gig-info">
+          <div class="gig-info-chip">📍 ${g.city}</div>
+          <div class="gig-info-chip">📅 ${g.date}</div>
+          <div class="gig-info-chip">🏛️ ${g.venue}</div>
+        </div>
+        <div class="pledge-bar-wrap">
+          <div class="pledge-label"><span>Fan Pledge</span><strong>${pct}% funded</strong></div>
+          <div class="pledge-bar-bg"><div class="pledge-fill-bar" style="width:${pct}%"></div></div>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:12px;">${g.pledged} / ${g.pledgeGoal} pledged</div>
+        <div class="gig-footer">
+          <div class="gig-price">${g.price}<span style="font-size:0.7rem;color:var(--muted);font-weight:400;"> /ticket</span></div>
+          <button class="btn-pledge" onclick="openModal('${g.artist} — ${g.title}')">Pledge →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('city-tabs').addEventListener('click', e => {
+  if (e.target.classList.contains('city-tab')) {
+    document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+    renderCityGigs(e.target.dataset.city);
+  }
+});
+
+function renderArtists() {
+  document.getElementById('artists-grid').innerHTML = artists.map(a => {
+    const stars = '★'.repeat(Math.floor(a.rating));
+    const pct = Math.min(100, Math.round((a.gigsDone/250)*100));
+    return `
+    <div class="artist-card">
+      <img src="${a.avatar}" class="artist-card-avatar" alt="${a.name}">
+      <div class="artist-card-name">${a.name}</div>
+      <div class="artist-card-type">${a.type}</div>
+      <div class="artist-rating">${stars} <span style="color:var(--muted)">${a.rating} (${a.reviews})</span></div>
+      <div class="artist-cities">${a.cities.map(c=>`<span class="city-chip">📍 ${c}</span>`).join('')}</div>
+      <div style="width:100%;text-align:left;">
+        <div class="gig-bar-label">${a.gigsDone} gigs done</div>
+        <div class="gig-bar-row"><div class="gig-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="artist-fee">${a.fee} <span>/ gig</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderCampaigns() {
+  document.getElementById('cs-campaigns').innerHTML = campaigns.map(c => {
+    const pct = Math.round((c.pledged/c.goal)*100);
+    return `
+    <div class="cs-campaign">
+      <div class="cs-campaign-header">
+        <div class="cs-artist-info">
+          <img src="${c.avatar}" class="cs-avatar" alt="${c.name}">
+          <div><div class="cs-name">${c.name}</div><div class="cs-city">📍 ${c.city} · ${c.type}</div></div>
+        </div>
+        <div style="text-align:right;"><div class="cs-goal-num">${c.amount}</div><div class="cs-goal-label">raised</div></div>
+      </div>
+      <div class="cs-progress-bar"><div class="cs-progress-fill" style="width:${pct}%"></div></div>
+      <div class="cs-progress-meta"><span><strong>${c.pledged}</strong> / ${c.goal} pledges</span><span><strong>${pct}%</strong> funded</span></div>
+      <div class="cs-pledge-row">
+        <input class="cs-pledge-input" type="number" placeholder="₹ Pledge amount" value="999" min="100">
+        <button class="cs-pledge-btn" onclick="quickPledge(${c.id},this)">Pledge Now</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCityDemand() {
+  document.getElementById('cs-city-grid').innerHTML = cityDemand.map(c => `
+    <div class="cs-city-card">
+      <div class="cs-city-name">${c.city}</div>
+      <div class="cs-city-count">${c.fans.toLocaleString()} active fans</div>
+      <div class="cs-city-bar"><div class="cs-city-fill" style="width:${c.pct}%"></div></div>
+      <div class="cs-city-demand">Demand: <strong>${c.pct}%</strong> · ${c.genre}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+//  PLEDGE MODAL
+// ══════════════════════════════════════════════════
+function openModal(name) {
+  document.getElementById('modal-artist-name').textContent = `Pledging for: ${name}. No charge until goal is met.`;
+  document.getElementById('pledge-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('pledge-modal').classList.remove('open'); }
+function confirmPledge() {
+  closeModal();
+  showToast('✅ Pledge confirmed! We\'ll notify you when the gig is funded.');
+  // If logged in fan, optionally add to history
+}
+function quickPledge(id, btn) {
+  btn.textContent = '✓ Pledged!';
+  btn.style.background = 'var(--acid)'; btn.style.color = 'var(--ink)';
+  btn.disabled = true;
+  const c = campaigns.find(x => x.id===id);
+  if (c) { c.pledged = Math.min(c.goal, c.pledged+1); setTimeout(renderCampaigns,300); }
+  showToast('✅ Pledge confirmed!');
+}
+document.getElementById('pledge-modal').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg || '✅ Done!';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+function handleSearch() {
+  const city = document.getElementById('hero-city-select').value;
+  if (city) document.querySelector(`.city-tab[data-city="${city}"]`)?.click();
+  document.getElementById('city-gigs').scrollIntoView({behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════════
+let currentUser = null;
+let loginTabMode = 'login';
+let selectedRole = 'fan';
+
+function openLoginModal(mode) {
+  if (mode === 'signup') {
+    switchLoginTab('signup', document.getElementById('tab-signup'));
+  }
+  document.getElementById('login-modal').classList.add('open');
+}
+function closeLoginModal() { document.getElementById('login-modal').classList.remove('open'); }
+
+function switchLoginTab(mode, btn) {
+  loginTabMode = mode;
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const isSignup = mode === 'signup';
+  document.getElementById('login-modal-title').textContent = isSignup ? 'Create your account' : 'Welcome back';
+  document.getElementById('login-modal-sub').textContent = isSignup
+    ? 'Join thousands of fans and artists on GigHub'
+    : 'Log in to access your gig history and pledges';
+  document.getElementById('role-selector-wrap').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('signup-name-field').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('forgot-wrap').style.display = isSignup ? 'none' : 'block';
+  document.getElementById('login-submit-btn').textContent = isSignup ? 'Create Account →' : 'Log in →';
+  // Reset artist fields
+  updateArtistFields();
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-fan').classList.toggle('selected', role==='fan');
+  document.getElementById('role-artist').classList.toggle('selected', role==='artist');
+  updateArtistFields();
+}
+
+function updateArtistFields() {
+  const isArtist = selectedRole === 'artist' && loginTabMode === 'signup';
+  document.getElementById('artist-genre-field').style.display = isArtist ? 'block' : 'none';
+  document.getElementById('artist-city-field').style.display = isArtist ? 'block' : 'none';
+}
+
+function socialLogin(provider) {
+  const role = loginTabMode === 'signup' ? selectedRole : 'fan';
+  const data = {
+    Google: { name:'Arjun Sharma', email:'arjun@gmail.com' },
+    Apple:  { name:'Priya Mehta',  email:'priya@icloud.com' }
+  };
+  loginSuccess(data[provider].name, data[provider].email, `https://i.pravatar.cc/80?img=33`, role);
+}
+
+function submitLogin() {
+  const email = document.getElementById('login-email').value || 'demo@gighub.in';
+  const role = loginTabMode === 'signup' ? selectedRole : detectRoleFromEmail(email);
+  const name = loginTabMode === 'signup'
+    ? (document.getElementById('signup-name').value || 'New User')
+    : (email.split('@')[0] || 'Fan');
+  loginSuccess(name, email, `https://i.pravatar.cc/80?img=33`, role);
+}
+
+function detectRoleFromEmail(email) {
+  // Demo: emails with 'artist' or 'band' keyword → artist role
+  return /artist|band|dj|singer|comic/.test(email.toLowerCase()) ? 'artist' : 'fan';
+}
+
+function loginSuccess(name, email, avatar, role) {
+  currentUser = { name, email, avatar, role };
+  closeLoginModal();
+
+  // Update nav
+  document.getElementById('nav-logged-out').style.display = 'none';
+  document.getElementById('nav-logged-in').style.display = 'flex';
+  document.getElementById('nav-username').textContent = name.split(' ')[0];
+  document.getElementById('nav-avatar').src = avatar;
+  document.getElementById('pd-avatar').src = avatar;
+  document.getElementById('pd-name').textContent = name;
+  document.getElementById('pd-email').textContent = email;
+
+  const badge = document.getElementById('pd-role-badge');
+  badge.textContent = role === 'artist' ? '🎤 Artist' : '🎟️ Fan';
+  badge.className = `pd-role-badge ${role}`;
+
+  // Adjust "My Gigs" button & dropdown
+  if (role === 'artist') {
+    document.getElementById('my-panel-label').textContent = 'Dashboard';
+    document.getElementById('pd-main-action').textContent = '🎤 Artist Dashboard';
+    document.getElementById('pd-pledges-btn').textContent = '📊 My Campaigns';
+    document.getElementById('my-gigs-btn').innerHTML = '🎤 <span id="my-panel-label">Dashboard</span>';
+  } else {
+    document.getElementById('my-panel-label').textContent = 'My Gigs';
+    document.getElementById('pd-main-action').textContent = '🎟️ Gig History';
+    document.getElementById('pd-pledges-btn').textContent = '⚡ My Pledges';
+  }
+
+  showToast(`👋 Welcome, ${name.split(' ')[0]}!`);
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('nav-logged-out').style.display = 'flex';
+  document.getElementById('nav-logged-in').style.display = 'none';
+  toggleProfileMenu();
+  showToast('👋 Logged out successfully');
+}
+
+// ══════════════════════════════════════════════════
+//  NAV PANEL ROUTING
+// ══════════════════════════════════════════════════
+function openMyPanel() {
+  if (!currentUser) { openLoginModal(); return; }
+  if (currentUser.role === 'artist') {
+    openArtistPanel();
+  } else {
+    openFanHistory();
+  }
+}
+
+function openPledgesPanel() {
+  if (!currentUser) { openLoginModal(); return; }
+  if (currentUser.role === 'artist') {
+    openArtistPanel('pledges');
+  } else {
+    fanHistoryFilter = 'pledged';
+    document.querySelectorAll('.pf-btn').forEach((b,i) => b.classList.toggle('active', i===3));
+    renderFanHistory('pledged');
+    document.getElementById('fan-history-overlay').classList.add('open');
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  FAN HISTORY PANEL
+// ══════════════════════════════════════════════════
+let fanHistoryFilter = 'all';
+
+function openFanHistory() {
+  document.getElementById('fan-history-subtitle').textContent =
+    `Welcome back, ${currentUser.name.split(' ')[0]}! Here's your gig journey.`;
+  renderFanHistory(fanHistoryFilter);
+  document.getElementById('fan-history-overlay').classList.add('open');
+}
+function closeFanHistory() { document.getElementById('fan-history-overlay').classList.remove('open'); }
+
+function filterFanHistory(f, btn) {
+  fanHistoryFilter = f;
+  document.querySelectorAll('#fan-history-overlay .pf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFanHistory(f);
+}
+
+function renderFanHistory(filter) {
+  const list = document.getElementById('fan-history-list');
+  const data = filter === 'all' ? sampleFanHistory : sampleFanHistory.filter(h => h.status===filter);
+  if (!data.length) {
+    list.innerHTML = `<div class="panel-empty"><div class="empty-icon">🎭</div><h4>No ${filter} gigs yet</h4><p>Start exploring and pledging gigs!</p></div>`;
+  } else {
+    list.innerHTML = data.map(h => `
+      <div class="panel-item">
+        <img src="${h.img}" class="pi-img" alt="${h.title}">
+        <div class="pi-body">
+          <div class="pi-title">${h.title}</div>
+          <div class="pi-meta">📍 ${h.city} · ${h.venue}<br>📅 ${h.date} · ${h.tickets} ticket${h.tickets>1?'s':''}</div>
+          <div class="pi-tags">
+            <span class="pi-tag ${h.status}">${{attended:'✅ Attended',upcoming:'🔜 Upcoming',pledged:'⚡ Pledged',cancelled:'❌ Cancelled'}[h.status]}</span>
+            <span class="pi-tag" style="background:var(--surface2);color:var(--muted);">${h.genre}</span>
+          </div>
+        </div>
+        <div class="pi-price">${h.price}<div style="font-size:0.68rem;color:var(--muted);margin-top:2px;">/ticket</div></div>
+      </div>`).join('');
+  }
+  // Stats
+  const att = sampleFanHistory.filter(h=>h.status==='attended').length;
+  const upc = sampleFanHistory.filter(h=>h.status==='upcoming').length;
+  const ple = sampleFanHistory.filter(h=>h.status==='pledged').length;
+  const spe = sampleFanHistory.filter(h=>h.status==='attended')
+    .reduce((s,h)=>s+parseInt(h.price.replace(/[^\d]/g,''))*h.tickets,0);
+  document.getElementById('fan-history-stats').innerHTML = `
+    <div class="ps-item"><div class="ps-num">${att}</div><div class="ps-label">Attended</div></div>
+    <div class="ps-item"><div class="ps-num">${upc}</div><div class="ps-label">Upcoming</div></div>
+    <div class="ps-item"><div class="ps-num">${ple}</div><div class="ps-label">Pledged</div></div>
+    <div class="ps-item"><div class="ps-num">₹${spe.toLocaleString()}</div><div class="ps-label">Spent</div></div>`;
+}
+
+// ══════════════════════════════════════════════════
+//  ARTIST DASHBOARD PANEL
+// ══════════════════════════════════════════════════
+let activeDaTab = 'overview';
+
+function openArtistPanel(tab) {
+  document.getElementById('artist-panel-subtitle').textContent =
+    `Welcome, ${currentUser?.name?.split(' ')[0]}! Manage your gigs.`;
+  document.getElementById('da-welcome').textContent =
+    `${currentUser?.name || 'Artist'} · ${currentUser?.email || ''}`;
+  renderArtistDashboard();
+  if (tab) switchDaTab(tab, document.querySelector(`.da-tab:nth-child(${['overview','mygigs','pledges','postgig'].indexOf(tab)+1})`));
+  document.getElementById('artist-panel-overlay').classList.add('open');
+}
+function closeArtistPanel() { document.getElementById('artist-panel-overlay').classList.remove('open'); }
+
+function switchDaTab(tab, btn) {
+  activeDaTab = tab;
+  document.querySelectorAll('.da-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.da-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(`da-${tab}`)?.classList.add('active');
+}
+
+function renderArtistDashboard() {
+  // Stats
+  const totalGigs = artistPostedGigs.length;
+  const liveGigs = artistPostedGigs.filter(g=>g.status==='live').length;
+  const totalPledges = artistPostedGigs.reduce((s,g)=>s+g.pledged,0) + artistCampaigns.reduce((s,c)=>s+c.pledged,0);
+  const totalRevenue = artistPostedGigs
+    .filter(g=>g.status==='completed')
+    .reduce((s,g)=>s+parseInt(g.price.replace(/[^\d]/g,''))*g.pledged,0);
+
+  document.getElementById('da-stats').innerHTML = `
+    <div class="da-stat"><div class="da-stat-num">${totalGigs}</div><div class="da-stat-label">Total Gigs</div></div>
+    <div class="da-stat"><div class="da-stat-num">${liveGigs}</div><div class="da-stat-label">Live Now</div></div>
+    <div class="da-stat"><div class="da-stat-num">${totalPledges}</div><div class="da-stat-label">Total Pledges</div></div>`;
+
+  // Recent activity
+  document.getElementById('da-recent-activity').innerHTML = [
+    ...artistPostedGigs.map(g => ({
+      icon: g.status==='live'?'🟢':g.status==='completed'?'✅':'📝',
+      text: `<strong>${g.title}</strong> — ${g.city}`,
+      sub: `${g.pledged}/${g.pledgeGoal} pledges · ${g.status}`
+    })),
+    ...artistCampaigns.map(c => ({
+      icon: c.status==='funded'?'🎉':'⚡',
+      text: `Fan campaign in <strong>${c.city}</strong>`,
+      sub: `${c.pledged}/${c.goal} fans · ₹${parseInt(c.amount.replace(/[^\d]/g,'')).toLocaleString()}`
+    }))
+  ].map(a => `
+    <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--surface2);border-radius:10px;margin-bottom:8px;border:1px solid var(--border);">
+      <div style="font-size:1.2rem;flex-shrink:0;">${a.icon}</div>
+      <div><div style="font-size:0.86rem;color:var(--text);">${a.text}</div><div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${a.sub}</div></div>
+    </div>`).join('');
+
+  // My Gigs list
+  document.getElementById('da-gigs-list').innerHTML = artistPostedGigs.map(g => {
+    const pct = Math.round((g.pledged/g.pledgeGoal)*100);
+    return `
+    <div class="artist-gig-item">
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;">
+        <img src="${g.img}" style="width:56px;height:56px;border-radius:9px;object-fit:cover;flex-shrink:0;" alt="">
+        <div style="flex:1;">
+          <div class="agi-header">
+            <div class="agi-title">${g.title}</div>
+            <div class="agi-status ${g.status}">${{live:'🟢 Live',draft:'📝 Draft',completed:'✅ Completed'}[g.status]}</div>
+          </div>
+          <div class="agi-meta">📍 ${g.city} · ${g.venue} · 📅 ${g.date}</div>
+        </div>
+      </div>
+      <div class="agi-bar"><div class="agi-fill" style="width:${pct}%"></div></div>
+      <div class="agi-pledge-meta"><span><strong>${g.pledged}</strong> / ${g.pledgeGoal} pledges</span><span>${g.price}/ticket · <strong>${pct}%</strong> funded</span></div>
+      <div class="agi-actions">
+        ${g.status!=='completed'?`<button class="agi-btn">✏️ Edit</button>`:''}
+        ${g.status==='draft'?`<button class="agi-btn primary" onclick="publishGig(${g.id})">🚀 Publish</button>`:''}
+        ${g.status==='live'?`<button class="agi-btn" onclick="shareGig(${g.id})">📤 Share</button>`:''}
+        <button class="agi-btn danger" onclick="deleteGig(${g.id})">🗑 Remove</button>
+      </div>
+    </div>`;
+  }).join('') || `<div class="panel-empty"><div class="empty-icon">🎸</div><h4>No gigs posted yet</h4><p>Post your first gig to start collecting pledges!</p></div>`;
+
+  // Pledge campaigns
+  document.getElementById('da-pledges-list').innerHTML = artistCampaigns.map(c => {
+    const pct = Math.round((c.pledged/c.goal)*100);
+    return `
+    <div class="artist-gig-item">
+      <div class="agi-header">
+        <div>
+          <div class="agi-title">Fan Pledge — ${c.city}</div>
+          <div class="agi-meta">${c.pledged} fans committed · ${c.amount} raised</div>
+        </div>
+        <div class="agi-status ${c.status==='funded'?'completed':'live'}">${c.status==='funded'?'🎉 Funded':'⚡ Active'}</div>
+      </div>
+      <div class="agi-bar"><div class="agi-fill" style="width:${pct}%"></div></div>
+      <div class="agi-pledge-meta"><span><strong>${c.pledged}</strong> / ${c.goal} fans</span><span><strong>${pct}%</strong> of goal</span></div>
+      ${c.status==='funded'?`<div style="margin-top:10px;font-size:0.8rem;color:var(--muted);">🎉 Goal reached! GigHub will contact you to confirm booking.</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function publishGig(id) {
+  const g = artistPostedGigs.find(x=>x.id===id);
+  if (g) { g.status='live'; renderArtistDashboard(); showToast('🚀 Gig is now live!'); }
+}
+function deleteGig(id) {
+  artistPostedGigs = artistPostedGigs.filter(x=>x.id!==id);
+  // Also remove from cityGigs
+  const idx = cityGigs.findIndex(x=>x.id===id);
+  if (idx!==-1) cityGigs.splice(idx,1);
+  renderArtistDashboard();
+  renderCityGigs('all');
+  showToast('🗑 Gig removed.');
+}
+function shareGig(id) { showToast('🔗 Share link copied to clipboard!'); }
+
+function submitGig() {
+  const title = document.getElementById('pg-title').value.trim();
+  const city = document.getElementById('pg-city').value;
+  const genre = document.getElementById('pg-genre').value;
+  const venue = document.getElementById('pg-venue').value.trim();
+  const date = document.getElementById('pg-date').value;
+  const time = document.getElementById('pg-time').value;
+  const price = document.getElementById('pg-price').value;
+  const goal = document.getElementById('pg-goal').value;
+  const isPledge = document.getElementById('pg-pledge-mode').checked;
+
+  if (!title || !venue || !date) {
+    showToast('⚠️ Please fill in the required fields (Title, Venue, Date)');
+    return;
+  }
+
+  const newId = Date.now();
+  const newGig = {
+    id: newId,
+    title, city, genre, venue,
+    date: formatDate(date) + (time ? `, ${formatTime(time)}` : ''),
+    price: `₹${price}`,
+    pledgeGoal: parseInt(goal),
+    pledged: 0,
+    status: isPledge ? 'live' : 'live',
+    img: `https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80`,
+    avatar: currentUser?.avatar || 'https://i.pravatar.cc/80?img=33',
+    artist: currentUser?.name || 'Artist',
+    type: genre
+  };
+
+  artistPostedGigs.unshift({ ...newGig });
+  cityGigs.unshift({ ...newGig });
+
+  // Reset form
+  document.getElementById('post-gig-form').querySelectorAll('input, textarea').forEach(f => {
+    if (f.type !== 'checkbox' && f.type !== 'submit') f.value = '';
+  });
+  document.getElementById('pg-price').value = '999';
+  document.getElementById('pg-goal').value = '100';
+  document.getElementById('pg-time').value = '20:00';
+  document.getElementById('pg-pledge-mode').checked = true;
+
+  showToast('🎉 Gig posted successfully! Now live on GigHub.');
+  switchDaTab('mygigs', document.querySelectorAll('.da-tab')[1]);
+  renderArtistDashboard();
+  renderCityGigs('all');
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+}
+function formatTime(t) {
+  if (!t) return '';
+  const [h,m] = t.split(':');
+  const hr = parseInt(h);
+  return `${hr>12?hr-12:hr}:${m} ${hr>=12?'PM':'AM'}`;
+}
+
+// ══════════════════════════════════════════════════
+//  PANEL OVERLAY CLICKS
+// ══════════════════════════════════════════════════
+function handlePanelOverlayClick(e, overlayId) {
+  if (e.target === e.currentTarget) {
+    document.getElementById(overlayId).classList.remove('open');
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  PROFILE DROPDOWN
+// ══════════════════════════════════════════════════
+function toggleProfileMenu() {
+  document.getElementById('profile-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const wrap = document.querySelector('.profile-menu-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    document.getElementById('profile-dropdown')?.classList.remove('open');
+  }
+});
+
+// ══════════════════════════════════════════════════
+//  COUNTER ANIMATION
+// ══════════════════════════════════════════════════
+function animateCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let curr = 0; const step = target/60;
+    const iv = setInterval(() => {
+      curr = Math.min(target, curr+step);
+      el.textContent = Math.floor(curr).toLocaleString() + (target>=1000?'+':'');
+      if (curr>=target) clearInterval(iv);
+    }, 22);
+  });
+}
+
+// Real-time simulation
+setInterval(() => {
+  campaigns.forEach(c => { if(c.pledged<c.goal&&Math.random()>0.6) c.pledged=Math.min(c.goal,c.pledged+1); });
+  cityDemand.forEach(c => { if(Math.random()>0.7){ c.fans+=Math.floor(Math.random()*3); c.pct=Math.min(100,c.pct+1); }});
+  renderCampaigns(); renderCityDemand();
+}, 5000);
+
+// ══════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════
+renderTrending();
+renderCityGigs('all');
+renderArtists();
+renderCampaigns();
+renderCityDemand();
+
+// Counter on scroll
+const obs = new IntersectionObserver(e => { if(e[0].isIntersecting){animateCounters();obs.disconnect();}},{threshold:0.5});
+const hs = document.querySelector('.hero-stats');
+if (hs) obs.observe(hs);
+</script>
+</body>
+</html>
